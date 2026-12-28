@@ -1643,7 +1643,7 @@ function seasonStrip(){
 function vCalendar(){
   const t=today();const all=sortedEvents().filter(e=>yearOf(e.date)===S.year&&(!S.ftrack||String(e.where||"").toLowerCase().includes(S.ftrack.toLowerCase())));const up=all.filter(e=>String(e.date)>=t),past=all.filter(e=>String(e.date)<t).reverse();
   const other=years().filter(y=>y!==S.year&&S.events.some(e=>yearOf(e.date)===y));
-  let h=`<div class="bar"><h2>Calendar · ${esc(S.year)}</h2></div>`+`<div class="actions"><button class="btn pri" data-act="newev">Add event</button>${all.length?`<button class="btn" data-act="calprint">Print year</button>`:""}${!all.length&&other.length?other.map(y=>`<button class="btn" data-act="setyear" data-v="${y}">Show ${y}</button>`).join(""):""}${past.length?`<button class="btn ghost" data-act="calpast">${S.calPast?"Show upcoming":"Show past ("+past.length+")"}</button>`:""}</div>`;
+  let h=`<div class="bar"><h2>Calendar · ${esc(S.year)}</h2></div>`+`<div class="actions"><button class="btn pri" data-act="newev">Add event</button>${!all.length&&other.length?other.map(y=>`<button class="btn" data-act="setyear" data-v="${y}">Show ${y}</button>`).join(""):""}${past.length?`<button class="btn ghost" data-act="calpast">${S.calPast?"Show upcoming":"Show past ("+past.length+")"}</button>`:""}</div>`;
   if(!all.length&&S.events.length)return h+`<div class="empty"><b class="t">No events for ${esc(S.year)}${S.ftrack?" at "+esc(S.ftrack):""}</b>Change the season or track above.</div>`;
   if(!all.length)return h+`<div class="empty"><b class="t">No events yet</b>Send me a photo of a club calendar and I'll add it, or add events one at a time.</div>`;
   const list=S.calPast?past:up;
