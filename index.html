@@ -810,12 +810,12 @@ function lload(c){try{return JSON.parse(localStorage.getItem(lk(c))||"[]");}catc
 function lsave(c,a){try{localStorage.setItem(lk(c),JSON.stringify(a));return true;}catch(e){return false;}}
 function setStore(t,w){const el=$("#store");el.textContent=/device only/i.test(t)?"Local":t;el.title=t;el.className="store"+(w?" warn":"");}
 function startLocal(msg){MODE="local";COLS.forEach(c=>S[c]=lload(c));setStore(msg,true);render();}
-let FIELD={},CHAMP={},XS={races:[],events:[],tips:[],parts:[],tracks:[],carinfo:[]};
+let FIELD={},CHAMP={},XS={races:[],events:[],tips:[],parts:[],tracks:[],carinfo:[],setups:[]};
 function calFixLive(){try{if(!S.events.some(e=>e.id==="2027-01-17-club-day-sign-on"))return;const del=new Set(CAL_FIX.del);S.events=S.events.filter(e=>!del.has(e.id));const have=new Set(S.events.map(e=>e.id));CAL_FIX.add.forEach(a=>{if(!have.has(a.id))S.events.push(Object.assign({champ:false,notes:"",source:"Chargers RC 2027 calendar"},a));});}catch(e){}}
 function mergeX(){calFixLive();Object.keys(XS).forEach(c=>{if(!XS[c].length)return;const have=new Set(S[c].map(r=>r.id));XS[c].forEach(r=>{if(!have.has(r.id))S[c].push(Object.assign({},r));});});}
 function loadStatic(){
   fetch("field.json").then(r=>r.ok?r.json():{}).then(j=>{FIELD=j||{};if(S.race)render();}).catch(()=>{});
-  ["races","events","tips","parts","tracks","carinfo"].forEach(c=>fetch(c+".json").then(r=>r.ok?r.json():[]).then(j=>{XS[c]=Array.isArray(j)?j:[];render();}).catch(()=>{}));
+  ["races","events","tips","parts","tracks","carinfo","setups"].forEach(c=>fetch(c+".json").then(r=>r.ok?r.json():[]).then(j=>{XS[c]=Array.isArray(j)?j:[];render();}).catch(()=>{}));
   fetch("champ.json").then(r=>r.ok?r.json():{}).then(j=>{CHAMP=j||{};render();}).catch(()=>{});
 }
 const IS_APP=/github\.io$/.test(location.hostname);
@@ -1312,7 +1312,7 @@ function vRaceEdit(){
 /* ---------- setups ---------- */
 function vSetups(){
   const allList=carSetups(S.car);
-  const list=allList.filter(s=>(!s.date||yearOf(s.date)===S.year)&&(!S.ftrack||(s.track||"")===S.ftrack));
+  const list=allList.filter(s=>(s.base||!s.date||yearOf(s.date)===S.year)&&(!S.ftrack||(s.track||"")===S.ftrack));
   const hidden=allList.length-list.length;
   const laps=list.filter(s=>num(s.best)!=null);const bestRun=laps.reduce((b,s)=>!b||num(s.best)<num(b.best)?s:b,null);
   const raceBest=S.races.filter(r=>r.car===S.car&&num(r.best)!=null&&yearOf(r.date)===S.year&&(!S.ftrack||(r.track||"")===S.ftrack)).reduce((b,r)=>!b||num(r.best)<num(b.best)?r:b,null);
