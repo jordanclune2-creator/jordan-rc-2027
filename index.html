@@ -446,7 +446,7 @@ nav.tabbar a{font-size:10.5px!important;font-weight:400!important;letter-spacing
 .tbx{flex:0 0 16px;height:16px;border:1.5px solid var(--accent);transform:skewX(-10deg)}
 .tt{flex:1;min-width:0}.tt b{display:block;font-weight:500;font-size:14px}.tt small{display:block;color:var(--mute);font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tdi .go{color:var(--accent);font-size:20px}
-.tabbar{grid-template-columns:repeat(4,1fr)!important}
+.tabbar{grid-template-columns:repeat(5,1fr)!important}
 .tabbar a{font-size:11px!important;letter-spacing:.06em!important;padding-left:2px!important;padding-right:2px!important}
 .ss{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px 12px;margin:0 0 14px}
 .ssh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
@@ -532,7 +532,7 @@ button,a,.card,.tdi,.cchip{touch-action:manipulation}
 @media (min-width:1024px){
  .wrap{max-width:1240px;padding-left:28px;padding-right:28px}
  nav.tabbar{margin-left:-28px;margin-right:-28px;padding-left:28px;padding-right:28px}
- nav.tabbar{grid-template-columns:repeat(4,minmax(0,150px))!important;justify-content:start;gap:4px}
+ nav.tabbar{grid-template-columns:repeat(5,minmax(0,150px))!important;justify-content:start;gap:4px}
  nav.tabbar a{flex-direction:row!important;gap:8px!important;font-size:11px!important}
  .hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:start}
  .hcol>:first-child{margin-top:0}
@@ -550,6 +550,7 @@ button,a,.card,.tdi,.cchip{touch-action:manipulation}
 }
 @media (min-width:1500px){.wrap{max-width:1360px}}
 nav.tabbar a[data-badge]:not([data-badge=""]){position:relative}nav.tabbar a[data-badge]:not([data-badge=""])::after{content:attr(data-badge);position:absolute;top:2px;left:calc(50% + 8px);min-width:16px;height:16px;border-radius:99px;background:var(--accent);color:#fff;font:700 10px/16px var(--body);text-align:center;padding:0 4px;letter-spacing:0}
+.hbtns{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.hbtn{display:flex;flex-direction:column;gap:2px;text-align:left;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:12px;min-height:60px}.hbtn b{font-family:var(--display);font-size:16px;letter-spacing:.04em;text-transform:uppercase}.hbtn span{color:var(--mute);font-size:12px}.hbtn:active{transform:scale(.98)}@media (min-width:1024px){.hbtns{grid-template-columns:repeat(5,1fr)}}
 </style>
 </head>
 <body>
@@ -560,6 +561,7 @@ nav.tabbar a[data-badge]:not([data-badge=""]){position:relative}nav.tabbar a[dat
   </header>
   <div id="ctx" class="ctx" role="group" aria-label="What you're looking at"></div>
   <nav class="tabbar" aria-label="Sections">
+  <a href="#home" data-nav="home"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
   <a href="#calendar" data-nav="calendar"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Calendar</span></a>
   <a href="#races" data-nav="races"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/></svg><span>Races</span></a>
   <a href="#setups" data-nav="setups"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg><span>Setups</span></a>
@@ -788,11 +790,11 @@ const isMain=r=>(r.kind||"")==="Main"||/main/i.test(r.session||"");
 const yearOf=d=>String(d||"").slice(0,4);
 
 /* ================= state ================= */
-const S={view:"calendar",car:"xb4c27",year:"2027",setups:[],races:[],tracks:[],cars:[],tips:[],tipsOpen:false,tipNew:null,events:[],parts:[],maint:[],carinfo:[],maintOpen:false,ev:null,partsOpen:false,partNew:null,calPast:false,
+const S={view:"home",car:"xb4c27",year:"2027",setups:[],races:[],tracks:[],cars:[],tips:[],tipsOpen:false,tipNew:null,events:[],parts:[],maint:[],carinfo:[],maintOpen:false,ev:null,partsOpen:false,partNew:null,calPast:false,
   edit:null,dirty:false,saving:false,cmp:[],cmpMode:false,delArm:false,asking:false,
   race:null,paste:null,track:null,chartCar:null,chartTrack:null,fcar:"",ftrack:"",metric:"mist",driver:"Jordan Clune",addCar:false,imp:null,mech:null,gear:null};
 try{const c=localStorage.getItem("rs_car");if(c)S.car=c;S.fcar=localStorage.getItem("rs_fcar")||"";S.ftrack="";S.rp3=localStorage.getItem("rs_rp3")!=="0";const y=localStorage.getItem("rs_year");if(y&&SEASON_CARS[y])S.year=y;if(!allCars().some(c=>c.id===S.car))S.car=allCars()[0].id;if(S.fcar&&!allCars().some(c=>c.id===S.fcar))S.fcar="";const d=localStorage.getItem("rs_driver");if(d)S.driver=d;}catch(e){}
-const VIEWS=["season","races","setups","calendar","garage"];
+const VIEWS=["home","season","races","setups","calendar","garage"];
 
 /* ================= storage ================= */
 const COLS=["setups","races","tracks","cars","tips","events","parts","maint","carinfo"];
@@ -879,7 +881,7 @@ function secs(t){if(t==null)return Infinity;const s=String(t);if(s.includes(":")
 function years(){const s=new Set(["2027",String(new Date().getFullYear())]);S.races.forEach(r=>r.date&&s.add(yearOf(r.date)));S.setups.forEach(r=>r.date&&s.add(yearOf(r.date)));S.events.forEach(r=>r.date&&s.add(yearOf(r.date)));return[...s].sort().reverse();}
 
 /* ================= routing ================= */
-function route(){let h=(location.hash||"").replace("#","");if(h==="tracks"){h="garage";S.pending=Object.assign({showTracks:true},S.pending||{});}S.view=VIEWS.includes(h)&&h!=="season"?h:"calendar";S.day=null;S.champOpen=null;S.showTracks=false;S.race=null;S.paste=null;S.track=null;S.imp=null;S.mech=null;S.gear=null;S.tipsOpen=false;S.tipNew=null;S.ev=null;S.partsOpen=false;S.partNew=null;S.maintOpen=false;if(S.view!=="setups"){S.edit=null;}if(S.pending){Object.assign(S,S.pending);S.pending=null;}render();window.scrollTo(0,0);}
+function route(){let h=(location.hash||"").replace("#","");if(h==="tracks"){h="garage";S.pending=Object.assign({showTracks:true},S.pending||{});}S.view=VIEWS.includes(h)&&h!=="season"?h:"home";S.day=null;S.champOpen=null;S.showTracks=false;S.race=null;S.paste=null;S.track=null;S.imp=null;S.mech=null;S.gear=null;S.tipsOpen=false;S.tipNew=null;S.ev=null;S.partsOpen=false;S.partNew=null;S.maintOpen=false;if(S.view!=="setups"){S.edit=null;}if(S.pending){Object.assign(S,S.pending);S.pending=null;}render();window.scrollTo(0,0);}
 window.addEventListener("hashchange",()=>{if(S.dirty&&S.edit&&!confirmLeave())return;S.dirty=false;route();});
 function confirmLeave(){toast("Unsaved setup changes were discarded.");return true;}
 
@@ -891,7 +893,8 @@ function render(){mergeX();
   {const g=document.querySelector('[data-nav="garage"]');if(g){const n=S.parts.filter(p=>(p.status||"Need")==="Need").length;g.setAttribute("data-badge",n?String(n):"");}}
   const app=$("#app");
   let h="";
-  if(S.view==="season")h=S.champOpen?vChamp():S.focusOpen?vFocus():S.day?(S.race?vRaceEdit():vDay()):vSeason();
+  if(S.view==="home")h=vHome();
+  else if(S.view==="season")h=S.champOpen?vChamp():S.focusOpen?vFocus():S.day?(S.race?vRaceEdit():vDay()):vSeason();
   else if(S.view==="races")h=S.champOpen?vChamp():S.focusOpen?vFocus():S.paste?vPaste():S.race?vRaceEdit():S.day?vDay():vRaces();
   else if(S.view==="setups"){if(S.fcar&&allCars().some(c=>c.id===S.fcar))S.car=S.fcar;}
   if(S.view==="setups")h=S.imp?vImport():S.tipsOpen?vTips():S.edit?vSetupEdit():S.cmp.length===2&&!S.cmpMode?vCompare():vSetups();
@@ -1553,6 +1556,26 @@ function vGarage(){
   return h;
 }
 
+
+/* ---------- home: launcher ---------- */
+function vHome(){
+  const need=S.parts.filter(p=>(p.status||"Need")==="Need").length;
+  const tipsN=S.tips.filter(t=>!t.status||t.status==="To try"||t.status==="Trying").length;
+  const rs=yearRaces();const ne=nextEvent();
+  const act=(k,t,s)=>`<button class="hbtn" data-act="hgo" data-v="${k}"><b>${t}</b><span>${s}</span></button>`;
+  const go=(href,t,n,extra)=>`<a class="tile" href="${href}" ${extra||""}><b>${t}</b><div class="n">${n}</div></a>`;
+  let h=nextCard();
+  h+=`<h3 class="h hfirst">Add</h3><div class="hbtns">${act("result","Result","Paste from LiveRC")}${act("setup","Setup","New sheet")}${act("tip","Suggestion","From a driver")}${act("part","Part","To buy")}${act("event","Event","On the calendar")}</div>`;
+  h+=`<h3 class="h">Open</h3><div class="tiles">
+   ${go("#calendar","Calendar",ne?"Next: "+fmtDate(ne.date):S.events.length+" events")}
+   ${go("#races","Races",rs.length+" in "+S.year)}
+   ${go("#setups","Setups",S.setups.length+" saved")}
+   ${go("#garage","Parts list",need+" to buy",'data-act="goparts"')}
+   ${go("#garage","Suggestions",tipsN+" to try",'data-act="gotips"')}
+   ${go("#tracks","Tracks",trackNames().length+" tracks")}
+  </div>`;
+  return h;
+}
 /* ---------- calendar ---------- */
 const KINDS={"Club day":"k-club","Dirt day":"k-dirt","Titles":"k-titles","Interstate titles":"k-inter","Special event":"k-special","Club admin":"k-admin"};
 const DEFAULT_CHECK=["Packs charged and balanced","Tyres prepped (and spares glued)","Shocks checked for leaks and bleed","Diffs and slipper checked","Screws, ball cups and turnbuckles checked","Spares bag: arms, hubs, pinions, body clips","Transmitter charged, model memory right","Baseline setup logged in the app"];
@@ -1919,6 +1942,13 @@ document.addEventListener("click",async e=>{
   if(/^close/.test(act))setTimeout(()=>{const y=(S.scrollMem||{})[subKey()];if(y!=null)window.scrollTo(0,y);},0);
   if(!/^del/.test(act))S.delArm=false;
   switch(act){
+  case "gotips":S.pending={tipsOpen:true};break;
+  case "hgo":{const car=S.car;const P={result:["races",{paste:{car,track:"Chargers RC",text:""}}],
+     setup:["setups",{edit:newSetup(false),dirty:true}],
+     tip:["garage",{tipsOpen:true,tipNew:{text:"",from:"",track:"",car,status:"To try",date:today()}}],
+     part:["garage",{partsOpen:true,partNew:{name:"",qty:1,car,status:"Need"}}],
+     event:["calendar",{ev:{name:"",date:today(),kind:"Club day",where:"Chargers RC (SIC)",champ:false,notes:""}}]}[v];
+     if(P){S.pending=P[1];location.hash=P[0];}break;}
   case "gopaste":S.pending={paste:{car:S.car,track:"Chargers RC",text:""}};break;
   case "addcar":S.addCar=!S.addCar;S.ncType="4wd";render();break;
   case "nctype":S.ncType=v;t.parentElement.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",String(c.dataset.v===v)));break;
