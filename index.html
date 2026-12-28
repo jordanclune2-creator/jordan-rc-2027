@@ -551,6 +551,9 @@ button,a,.card,.tdi,.cchip{touch-action:manipulation}
 @media (min-width:1500px){.wrap{max-width:1360px}}
 nav.tabbar a[data-badge]:not([data-badge=""]){position:relative}nav.tabbar a[data-badge]:not([data-badge=""])::after{content:attr(data-badge);position:absolute;top:2px;left:calc(50% + 8px);min-width:16px;height:16px;border-radius:99px;background:var(--accent);color:#fff;font:700 10px/16px var(--body);text-align:center;padding:0 4px;letter-spacing:0}
 .hbtns{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.hbtn{display:flex;flex-direction:column;gap:2px;text-align:left;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:12px;min-height:60px}.hbtn b{font-family:var(--display);font-size:16px;letter-spacing:.04em;text-transform:uppercase}.hbtn span{color:var(--mute);font-size:12px}.hbtn:active{transform:scale(.98)}@media (min-width:1024px){.hbtns{grid-template-columns:repeat(5,1fr)}}
+nav.tabbar{display:flex!important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}nav.tabbar::-webkit-scrollbar{display:none}
+nav.tabbar a{flex:1 0 64px!important;scroll-snap-align:start;white-space:nowrap}
+@media (min-width:1024px){nav.tabbar a{flex:1 1 0!important}}
 </style>
 </head>
 <body>
@@ -565,7 +568,10 @@ nav.tabbar a[data-badge]:not([data-badge=""]){position:relative}nav.tabbar a[dat
   <a href="#calendar" data-nav="calendar"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Calendar</span></a>
   <a href="#races" data-nav="races"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/></svg><span>Races</span></a>
   <a href="#setups" data-nav="setups"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg><span>Setups</span></a>
-  <a href="#garage" data-nav="garage"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg><span>More</span></a>
+  <a href="#garage" data-nav="parts" data-act="goparts"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg><span>Parts</span></a>
+  <a href="#garage" data-nav="tips" data-act="gotips"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><span>Tips</span></a>
+  <a href="#tracks" data-nav="tracks"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.6-6-10a6 6 0 0 1 12 0c0 4.4-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg><span>Tracks</span></a>
+  <a href="#garage" data-nav="gear" data-act="gogear"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg><span>Gearing</span></a>
 </nav>
   <div id="app"></div>
 </div>
@@ -857,13 +863,13 @@ function ctxCars(){const ids=allCars().map(c=>c.id);S.races.forEach(r=>{if(r.car
 function renderCtx(){
   const el=$("#ctx");if(!el)return;
   const sub=S.edit||S.race||S.paste||S.day||S.champOpen||S.focusOpen||S.ev||S.imp||S.mech||S.gear||S.tipsOpen||S.partsOpen||S.track||S.showTracks||S.maintOpen;
-  if(S.view==="garage"||S.view==="calendar"||sub){el.innerHTML="";el.style.display="none";return;}
+  if(S.view==="home"||S.view==="garage"||S.view==="calendar"||sub){el.innerHTML="";el.style.display="none";return;}
   el.style.display="";
   const setups=S.view==="setups";
   const ids=allCars().map(c=>c.id);
   const sel=setups?S.car:S.fcar;
   const SC=id=>{const c=car(id)||{};const t=String(c.type||"");return t==="4wd8"?"1/8 BUGGY":/xt8/.test(id)?"1/8 TRUGGY":/xt2/.test(id)?"1/10 TRUCK":t==="2wd"?"1/10 2WD":"1/10 4WD";};
-  el.innerHTML=(setups?"":`<button class="cchip" data-act="pickcar" data-v="" aria-pressed="${!sel}"><b>All cars</b><small>${S.year}</small></button>`)+ids.map(id=>`<button class="cchip" data-act="pickcar" data-v="${esc(id)}" aria-pressed="${id===sel}"><b>${esc(carName(id))}</b><small>${SC(id)}</small></button>`).join("");
+  el.innerHTML=(setups?"":`<button class="cchip" data-act="pickcar" data-v="" aria-pressed="${!sel}"><b>All cars</b><small>${S.year}</small></button>`)+ids.map(id=>`<button class="cchip" data-act="pickcar" data-v="${esc(id)}" aria-pressed="${id===sel}"><b>${esc(carName(id))}</b><small>${SC(id)}</small></button>`).join("")+`<button class="cchip" data-act="gocar" aria-label="Add a car"><b>+</b><small>Car</small></button>`;
 }
 function subKey(){return [S.view,S.day||"",S.champOpen||"",S.focusOpen||""].join("|");}
 function viewTitle(t,extra){return `<div class="vt"><h2>${t}</h2><span class="u">${extra||""}</span></div>`;}
@@ -888,9 +894,9 @@ function confirmLeave(){toast("Unsaved setup changes were discarded.");return tr
 /* ================= render ================= */
 document.addEventListener("focusout",()=>{if(S._pendingRender){S._pendingRender=false;setTimeout(()=>{if(!(document.activeElement&&/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)))render();},50);}});
 function render(){mergeX();
-  document.querySelectorAll("[data-nav]").forEach(a=>a.setAttribute("aria-current",a.dataset.nav===S.view?"page":"false"));
+  {const cur=S.view==="garage"?(S.partsOpen?"parts":S.tipsOpen?"tips":(S.showTracks||S.track)?"tracks":S.gear?"gear":""):S.view;document.querySelectorAll("[data-nav]").forEach(a=>a.setAttribute("aria-current",a.dataset.nav===cur?"page":"false"));}
   renderCtx();
-  {const g=document.querySelector('[data-nav="garage"]');if(g){const n=S.parts.filter(p=>(p.status||"Need")==="Need").length;g.setAttribute("data-badge",n?String(n):"");}}
+  {const g=document.querySelector('[data-nav="parts"]');if(g){const n=S.parts.filter(p=>(p.status||"Need")==="Need").length;g.setAttribute("data-badge",n?String(n):"");}}
   const app=$("#app");
   let h="";
   if(S.view==="home")h=vHome();
@@ -1566,14 +1572,6 @@ function vHome(){
   const go=(href,t,n,extra)=>`<a class="tile" href="${href}" ${extra||""}><b>${t}</b><div class="n">${n}</div></a>`;
   let h=nextCard();
   h+=`<h3 class="h hfirst">Add</h3><div class="hbtns">${act("result","Result","Paste from LiveRC")}${act("setup","Setup","New sheet")}${act("tip","Suggestion","From a driver")}${act("part","Part","To buy")}${act("event","Event","On the calendar")}</div>`;
-  h+=`<h3 class="h">Open</h3><div class="tiles">
-   ${go("#calendar","Calendar",ne?"Next: "+fmtDate(ne.date):S.events.length+" events")}
-   ${go("#races","Races",rs.length+" in "+S.year)}
-   ${go("#setups","Setups",S.setups.length+" saved")}
-   ${go("#garage","Parts list",need+" to buy",'data-act="goparts"')}
-   ${go("#garage","Suggestions",tipsN+" to try",'data-act="gotips"')}
-   ${go("#tracks","Tracks",trackNames().length+" tracks")}
-  </div>`;
   return h;
 }
 /* ---------- calendar ---------- */
@@ -1942,7 +1940,9 @@ document.addEventListener("click",async e=>{
   if(/^close/.test(act))setTimeout(()=>{const y=(S.scrollMem||{})[subKey()];if(y!=null)window.scrollTo(0,y);},0);
   if(!/^del/.test(act))S.delArm=false;
   switch(act){
-  case "gotips":S.pending={tipsOpen:true};break;
+  case "gogear":{const l=carSetups(S.car)[0]||{};S.pending={gear:{car:S.car,pinion:l.pinion||"",spur:l.spur||"",internal:l.internal||"",tyre_d:l.tyre_d||""}};if(location.hash==="#garage")setTimeout(route,0);break;}
+  case "gocar":S.pending={addCar:true};location.hash="garage";break;
+  case "gotips":S.pending={tipsOpen:true};if(location.hash==="#garage")setTimeout(route,0);break;
   case "hgo":{const car=S.car;const P={result:["races",{paste:{car,track:"Chargers RC",text:""}}],
      setup:["setups",{edit:newSetup(false),dirty:true}],
      tip:["garage",{tipsOpen:true,tipNew:{text:"",from:"",track:"",car,status:"To try",date:today()}}],
@@ -1993,7 +1993,7 @@ document.addEventListener("click",async e=>{
   case "evaddcheck":{const inp=$("#e_newcheck");const tx=(inp.value||"").trim();if(!tx)return;const E=S.ev;E.checklist=checkOf(E).concat([{text:tx,done:false}]);if(E.id){try{await persist("events",E);}catch(_){}}render();break;}
   case "saveev":{const E=S.ev;if(!(E.name||"").trim()||!E.date){toast("Add a name and date.");return;}S.saving=true;render();try{E.id=await persist("events",E);toast("Saved");}catch(_){toast("Couldn't save.");}S.saving=false;render();break;}
   case "delev":if(!S.delArm){S.delArm=true;render();return;}try{await remove("events",S.ev.id);S.ev=null;toast("Deleted");}catch(_){toast("Couldn't delete.");}S.delArm=false;render();break;
-  case "goparts":S.pending={partsOpen:true};break;
+  case "goparts":S.pending={partsOpen:true};if(location.hash==="#garage")setTimeout(route,0);break;
   case "info":{const box=document.getElementById("exp_"+t.dataset.k);if(box){box.hidden=!box.hidden;t.setAttribute("aria-expanded",String(!box.hidden));}break;}
   case "openmaint":S.maintOpen=true;render();window.scrollTo(0,0);break;
   case "closemaint":S.maintOpen=false;render();break;
