@@ -554,6 +554,8 @@ nav.tabbar a[data-badge]:not([data-badge=""]){position:relative}nav.tabbar a[dat
 nav.tabbar{display:flex!important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}nav.tabbar::-webkit-scrollbar{display:none}
 nav.tabbar a{flex:1 0 64px!important;scroll-snap-align:start;white-space:nowrap}
 @media (min-width:1024px){nav.tabbar a{flex:1 1 0!important}}
+.mrow{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid var(--line,#e5e5ea);font-size:13px}.mrow i{font-style:normal;color:var(--mut,#8a8f98);font-size:11px}
+.mnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0}.manimg{width:100%;display:block;border-radius:8px;border:1px solid var(--line,#e5e5ea)}
 </style>
 </head>
 <body>
@@ -887,7 +889,7 @@ function secs(t){if(t==null)return Infinity;const s=String(t);if(s.includes(":")
 function years(){const s=new Set(["2027",String(new Date().getFullYear())]);S.races.forEach(r=>r.date&&s.add(yearOf(r.date)));S.setups.forEach(r=>r.date&&s.add(yearOf(r.date)));S.events.forEach(r=>r.date&&s.add(yearOf(r.date)));return[...s].sort().reverse();}
 
 /* ================= routing ================= */
-function route(){let h=(location.hash||"").replace("#","");if(h==="tracks"){h="garage";S.pending=Object.assign({showTracks:true},S.pending||{});}S.view=VIEWS.includes(h)&&h!=="season"?h:"home";S.day=null;S.champOpen=null;S.showTracks=false;S.race=null;S.paste=null;S.track=null;S.imp=null;S.mech=null;S.gear=null;S.tipsOpen=false;S.tipNew=null;S.ev=null;S.partsOpen=false;S.partNew=null;S.maintOpen=false;if(S.view!=="setups"){S.edit=null;}if(S.pending){Object.assign(S,S.pending);S.pending=null;}render();window.scrollTo(0,0);}
+function route(){let h=(location.hash||"").replace("#","");if(h==="tracks"){h="garage";S.pending=Object.assign({showTracks:true},S.pending||{});}S.view=VIEWS.includes(h)&&h!=="season"?h:"home";S.day=null;S.champOpen=null;S.showTracks=false;S.race=null;S.paste=null;S.track=null;S.imp=null;S.man=null;S.mech=null;S.gear=null;S.tipsOpen=false;S.tipNew=null;S.ev=null;S.partsOpen=false;S.partNew=null;S.maintOpen=false;if(S.view!=="setups"){S.edit=null;}if(S.pending){Object.assign(S,S.pending);S.pending=null;}render();window.scrollTo(0,0);}
 window.addEventListener("hashchange",()=>{if(S.dirty&&S.edit&&!confirmLeave())return;S.dirty=false;route();});
 function confirmLeave(){toast("Unsaved setup changes were discarded.");return true;}
 
@@ -903,7 +905,7 @@ function render(){mergeX();
   else if(S.view==="season")h=S.champOpen?vChamp():S.focusOpen?vFocus():S.day?(S.race?vRaceEdit():vDay()):vSeason();
   else if(S.view==="races")h=S.champOpen?vChamp():S.focusOpen?vFocus():S.paste?vPaste():S.race?vRaceEdit():S.day?vDay():vRaces();
   else if(S.view==="setups"){if(S.fcar&&allCars().some(c=>c.id===S.fcar))S.car=S.fcar;}
-  if(S.view==="setups")h=S.imp?vImport():S.tipsOpen?vTips():S.edit?vSetupEdit():S.cmp.length===2&&!S.cmpMode?vCompare():vSetups();
+  if(S.view==="setups")h=S.man?vManual():S.imp?vImport():S.tipsOpen?vTips():S.edit?vSetupEdit():S.cmp.length===2&&!S.cmpMode?vCompare():vSetups();
   else if(S.view==="garage")h=S.maintOpen?vMaint():S.partsOpen?vParts():S.tipsOpen?vTips():S.gear?vGear():S.track?vTrack():S.showTracks?vTracks():vGarage();
   else if(S.view==="calendar")h=S.ev?vEvent():vCalendar();
   stopReplay();document.body.dataset.view=S.view+((S.day||S.race||S.edit||S.ev||S.paste)?"-sub":"");app.innerHTML=h;{const sb=$("#seasonbtn");if(sb){sb.textContent=S.year;sb.setAttribute("aria-label","Season "+S.year+". Tap to switch season");}document.title="Jordan - "+S.year;}
@@ -1309,6 +1311,44 @@ function vRaceEdit(){
   return h;
 }
 
+
+/* ---------- manual ---------- */
+const MANUAL={xb4c27:{name:"XB4'27 manual",file:n=>"manual/xb4-27-p"+n+".jpg",areas:[
+ {t:"Diffs",p:[7,10],k:["diff_f","diff_c","diff_r"]},
+ {t:"Slipper",p:[11,12],k:["slipper"]},
+ {t:"Shocks",p:[13,17],k:["spring","oil","piston","tower","arm","limit","mount"]},
+ {t:"Laydown shocks",p:[60,61],k:["mount","tower","arm"]},
+ {t:"Rear trans",p:[18,20],k:["wb"]},
+ {t:"Rear suspension",p:[21,23],k:["rc","arb","toe","camber"]},
+ {t:"Rear axle",p:[24,28],k:["camber","wb","rh"]},
+ {t:"Front trans",p:[29,31],k:[]},
+ {t:"Front suspension",p:[32,34],k:["rc","arb","kick","caster"]},
+ {t:"Front axle",p:[35,39],k:["camber","caster","toe"]},
+ {t:"Chassis",p:[40,43],k:["flex","batt","weight","wb","rh"]},
+ {t:"Steering",p:[44,47],k:["toe"]},
+ {t:"Centre trans",p:[48,52],k:["slipper","pinion","spur"]},
+ {t:"Final build",p:[53,59],k:["pinion","spur","internal","motor","esc","battery","body","tyre","compound"]},
+ {t:"Option parts",p:[62,66],k:[]}
+]}};
+function manFld(k){for(const sec of SECTIONS){const f=sec.f.find(x=>x.k===k);if(f)return f;}return null;}
+function vManual(){
+  const M=MANUAL[S.car];if(!M){S.man=null;return vSetups();}
+  const a=M.areas[S.man.a]||M.areas[0],pg=a.p[0]+S.man.i,last=a.p[1];
+  const d=carSetups(S.car)[0];
+  let h=`<div class="bar"><button class="btn ghost" data-act="closeman" aria-label="Back">←</button><h2>${esc(M.name)}</h2></div>`;
+  h+=`<div class="chips" style="flex-wrap:nowrap;overflow-x:auto;margin-bottom:10px">${M.areas.map((x,i)=>`<button type="button" class="chip" data-act="manarea" data-v="${i}" aria-pressed="${i===S.man.a}">${esc(x.t)}</button>`).join("")}</div>`;
+  if(a.k.length){
+    let rows="";
+    a.k.forEach(k=>{const f=manFld(k);if(!f)return;let v;
+      if(f.type==="pair"){const x=d&&d[k+"_f"],y=d&&d[k+"_r"];v=(x||y)?`${esc(x||"–")} <i>F</i> · ${esc(y||"–")} <i>R</i>`:"";}
+      else v=d&&d[k]?esc(d[k]):"";
+      rows+=`<div class="mrow"><span>${esc(f.l)}</span><b>${v||"–"}${v&&f.u&&f.type!=="text"?" "+esc(f.u):""}</b></div>`;});
+    h+=`<div class="panel"><div class="lab u" style="margin-bottom:6px">${d?"Your latest setup, "+fmtDate(d.date):"No setup saved yet"}</div>${rows}</div>`;
+  }
+  h+=`<div class="mnav"><button class="btn sm" data-act="manpage" data-v="-1" ${S.man.i<=0?"disabled":""}>← Prev</button><span class="note" style="margin:0">Page ${pg} · ${S.man.i+1} of ${last-a.p[0]+1}</span><button class="btn sm" data-act="manpage" data-v="1" ${pg>=last?"disabled":""}>Next →</button></div>`;
+  h+=`<a href="${M.file(pg)}" target="_blank" rel="noopener"><img class="manimg" src="${M.file(pg)}" alt="${esc(M.name)} page ${pg}"></a><p class="note">Tap the page to open it full size and pinch to zoom. Source: XRAY XB4C'27 and XB4D'27 instruction manual.</p>`;
+  return h;
+}
 /* ---------- setups ---------- */
 function vSetups(){
   const allList=carSetups(S.car);
@@ -1323,7 +1363,7 @@ function vSetups(){
     <div class="stat"><div class="k">Best practice lap</div><div class="v">${bestRun?lap(bestRun.best):"—"}</div><div class="s">${bestRun?fmtDate(bestRun.date):"From setup log"}</div></div>
     <div class="stat"><div class="k">Setups</div><div class="v">${list.length}</div><div class="s">${list[0]?"Last "+fmtDate(list[0].date):"None yet"}</div></div></div>`;
   const nt=openTips(S.car).length;
-  h+=`<div class="actions"><a class="btn pri" href="https://setup.teamxray.com/" target="_blank" rel="noopener">XRAY setup app ↗</a>
+  h+=`<div class="actions"><a class="btn pri" href="https://setup.teamxray.com/" target="_blank" rel="noopener">XRAY setup app ↗</a>${MANUAL[S.car]?`<button class="btn" data-act="openman">Manual</button>`:""}
     ${list.length+refSetups(S.car).length>1?`<button class="btn ${S.cmpMode?"pri":""}" data-act="cmpmode">${S.cmpMode?"Cancel":"Compare"}</button>`:""}</div>
     <div class="tools"><button class="btn ${nt?"":"ghost"}" data-act="opentips">Suggestions${nt?" ("+nt+")":""}</button></div>`;
   if(S.cmpMode)h+=`<p class="note">Tap two setups to compare, yours or reference sheets. ${S.cmp.length}/2 picked.</p>`;
@@ -1958,6 +1998,10 @@ document.addEventListener("click",async e=>{
   /* setups */
   case "newsetup":S.edit=newSetup(v==="copy");S.dirty=true;render();window.scrollTo(0,0);break;
   case "opensetup":{const s=S.setups.find(x=>x.id===v);if(!s)return;const cp=JSON.parse(JSON.stringify(s));if(S.view!=="setups"){S.pending={edit:cp,dirty:false,car:cp.car};location.hash="setups";}else{S.edit=cp;S.dirty=false;S.tipsOpen=false;render();window.scrollTo(0,0);}break;}
+  case "openman":S.man={a:0,i:0};render();window.scrollTo(0,0);break;
+  case "closeman":S.man=null;render();break;
+  case "manarea":S.man={a:+v,i:0};render();window.scrollTo(0,0);break;
+  case "manpage":{const M=MANUAL[S.car],a=M.areas[S.man.a];S.man.i=Math.max(0,Math.min(a.p[1]-a.p[0],S.man.i+(+v)));render();window.scrollTo(0,0);break;}
   case "closesetup":if(S.dirty&&!t.dataset.c){t.dataset.c="1";t.textContent="Discard?";toast("Unsaved changes. Tap again to discard.");return;}S.edit=null;S.dirty=false;render();break;
   case "chip":{const k=t.dataset.k;S.edit[k]=S.edit[k]===v?"":v;S.dirty=true;t.parentElement.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",String(S.edit[k]===c.dataset.v)));const dd=$("#dirty");if(dd)dd.textContent="Unsaved";break;}
   case "savesetup":if(S.saving)return;S.saving=true;render();try{S.edit.id=await persist("setups",S.edit);S.dirty=false;toast("Saved");
