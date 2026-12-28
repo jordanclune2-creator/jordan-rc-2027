@@ -554,6 +554,11 @@ nav.tabbar a[data-badge]:not([data-badge=""]){position:relative}nav.tabbar a[dat
 nav.tabbar{display:flex!important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}nav.tabbar::-webkit-scrollbar{display:none}
 nav.tabbar a{flex:1 0 64px!important;scroll-snap-align:start;white-space:nowrap}
 @media (min-width:1024px){nav.tabbar a{flex:1 1 0!important}}
+.r3d .c3stage{position:relative;margin:8px 0;aspect-ratio:4/3;background:#0a0d12;overflow:hidden;touch-action:none;border-radius:8px}
+.c3hud{font-family:"Azeret Mono",monospace;font-size:10.5px;line-height:1.6;margin-bottom:8px}
+.c3hud .mut{color:var(--mut,#8a93a3)}.c3bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.c3bar .btn[aria-pressed="true"]{background:var(--accent);color:#fff}
+.c3ex{display:block;font-size:12.5px;margin-bottom:8px}.c3ex input{width:100%;display:block;margin-top:4px}
 </style>
 </head>
 <body>
@@ -907,6 +912,7 @@ function render(){mergeX();
   else if(S.view==="garage")h=S.maintOpen?vMaint():S.partsOpen?vParts():S.tipsOpen?vTips():S.gear?vGear():S.track?vTrack():S.showTracks?vTracks():vGarage();
   else if(S.view==="calendar")h=S.ev?vEvent():vCalendar();
   stopReplay();document.body.dataset.view=S.view+((S.day||S.race||S.edit||S.ev||S.paste)?"-sub":"");app.innerHTML=h;{const sb=$("#seasonbtn");if(sb){sb.textContent=S.year;sb.setAttribute("aria-label","Season "+S.year+". Tap to switch season");}document.title="Jordan - "+S.year;}
+  if(S.view==="setups"&&S.edit&&!S.imp&&!S.tipsOpen)initCar3d();
   if((S.view==="races"||(S.view==="season"&&S.day))&&S.race&&!S.paste){if(want3d(S.race))init3d(S.race);else initReplay(S.race);}
 
 }
@@ -1142,7 +1148,9 @@ const CHG_TAU=(()=>{const P=TRACK_CHG,N=P.length;const hd=i=>{const a=P[(i-2+N)%
 function chgPos(u){const P=TRACK_CHG,N=P.length,TT=CHG_TAU[N-1];u=((u%1)+1)%1;const tt=u*TT;let lo=0,hi=N-1;while(hi-lo>1){const m=(lo+hi)>>1;if(CHG_TAU[m]<=tt)lo=m;else hi=m;}const f=(tt-CHG_TAU[lo])/((CHG_TAU[hi]-CHG_TAU[lo])||1);const a=P[lo],b=P[hi];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,Math.atan2(b[1]-a[1],b[0]-a[0])];}
 const useChg=r=>(r.track||"")==="Chargers RC"&&r.car!=="e8b26"&&r.car!=="xb8e27"&&r.car!=="xt8e24";
 let RP=null;
-function stopReplay(){stop3d();if(RP&&RP.raf)cancelAnimationFrame(RP.raf);RP=null;}
+let C3STOP=null;function stopCar3d(){if(C3STOP){try{C3STOP();}catch(_){}C3STOP=null;}}
+async function initCar3d(){stopCar3d();const host=$("#car3d");if(!host||!S.edit)return;try{const m=await import("./car3d.js");if(host!==$("#car3d"))return;C3STOP=m.start(host,{carId:S.edit.car,tex:"car_top.png",get:()=>S.edit||{},getPrev:()=>{const d=S.edit;return d?prevSetup(d):null;}});}catch(e){host.querySelector("[data-c3=stage]").innerHTML='<p class="note" style="padding:12px">3D view is not supported on this device.</p>';}}
+function stopReplay(){stopCar3d();stop3d();if(RP&&RP.raf)cancelAnimationFrame(RP.raf);RP=null;}
 function fieldOf(r){const f=r.field||FIELD[r.id];return Array.isArray(f)&&f.length>1?f:null;}
 function replay3dPanel(r){
   return `<div class="panel rp r3" id="rp3"><div class="lh"><h3 class="h" style="margin:0">Race replay</h3><span class="rpclock" data-r3="clock">Loading 3D…</span></div>
@@ -1365,6 +1373,7 @@ function vSetupEdit(){
   if(d.ref)h+=`<div class="panel acc"><div class="f"><label for="f_refName">Reference sheet name</label><input class="in txt" id="f_refName" data-k="refName" value="${esc(d.refName)}" placeholder="e.g. XRAY Basic Astro"></div><p class="note" style="margin-bottom:0">Reference sheets stay out of your run history. Use Compare to see how your setup differs.</p></div>`;
   {const pv=d.ref?null:prevSetup(d);const df=pv&&pv.id!==d.id?setupDiff(d,pv):[];if(pv&&pv.id!==d.id)h+=`<div class="panel"><div class="lab u" style="margin-bottom:6px">Changes from ${fmtDate(pv.date)}</div>${df.length?`<ul class="ll" style="margin:0">${df.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<p class="note" style="margin:0">No setup changes yet.</p>`}</div>`;}
   if(d.sheetImg)h+=`<div class="panel sheetv"><a href="${esc(d.sheetImg)}" target="_blank" rel="noopener"><img src="${esc(d.sheetImg)}" alt="Setup sheet" loading="lazy"></a><p class="note" style="margin-bottom:0">Tap the sheet to open it full size.</p></div>`;
+  h+=`<div class="panel r3d" id="car3d"><div class="lh"><h3 class="h" style="margin:0">3D view</h3><span class="note" style="margin:0">Drag to turn, pinch to zoom</span></div><div class="c3stage" data-c3="stage"></div><div class="c3hud" data-c3="hud"></div><div class="c3bar"><button type="button" class="btn sm" data-c3v="3q">3/4</button><button type="button" class="btn sm" data-c3v="front">Front</button><button type="button" class="btn sm" data-c3v="side">Side</button><button type="button" class="btn sm" data-c3v="top">Top</button><button type="button" class="btn sm" data-c3v="rear">Rear</button><button type="button" class="btn sm" data-c3="body" aria-pressed="true">Body</button><button type="button" class="btn sm" data-c3="ghost" aria-pressed="false">Ghost: last setup</button></div><label class="c3ex">Angle exaggeration <b data-c3="exagv">×4</b><input type="range" data-c3="exag" min="1" max="10" step="1" value="4"></label><p class="note" style="margin-bottom:0">Moves as you change ride height, camber, toe, anti-roll bar and shock mounting. Negative camber leans the tops in. Proportions are approximate; angles are exaggerated so small changes show.</p></div>`;
   if(d.tipId){const x=S.tips.find(q=>q.id===d.tipId);if(x)h+=`<div class="panel acc"><div class="lab u" style="margin-bottom:4px">Testing a suggestion${x.from?" from "+esc(x.from):""}</div><div style="white-space:pre-wrap">${esc(x.text)}</div><div class="lab u" style="margin:10px 0 6px">After the run, how was it?</div><div class="chips">${["Better","No change","Worse"].map(o=>`<button type="button" class="chip" data-act="tipstatus" data-id="${esc(x.id)}" data-v="${o}" aria-pressed="${x.status===o}">${o}</button>`).join("")}</div></div>`;}
   if(isNew&&d.source==="import")h+=`<p class="note">Read from the sheet you imported. Check the values against the sheet, then save.</p>`;
   const rr=d.id?S.races.filter(r=>r.setupId===d.id).sort(byDateDesc):[];
