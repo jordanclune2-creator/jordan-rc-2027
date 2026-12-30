@@ -1,6 +1,19 @@
 [
  {
   "champ": false,
+  "createdAt": "2026-12-30T03:20:00Z",
+  "date": "2027-01-16",
+  "endDate": "2027-01-17",
+  "kind": "Special event",
+  "name": "Summerslam",
+  "notes": "",
+  "source": "RCRA 2027 National 1/10 Offroad Race Calendar, 30 Dec 2026",
+  "updatedAt": "2026-12-30T03:20:00Z",
+  "where": "Wodonga, VIC",
+  "id": "2027-01-16-summerslam"
+ },
+ {
+  "champ": false,
   "createdAt": "2026-11-11T11:50:00Z",
   "date": "2027-01-17",
   "kind": "Club day",
@@ -13,6 +26,18 @@
  },
  {
   "champ": false,
+  "createdAt": "2026-12-30T03:15:00Z",
+  "date": "2027-01-23",
+  "kind": "Club day",
+  "name": "Rockhampton club day",
+  "notes": "",
+  "source": "Rockhampton club 2027 calendar, 30 Dec 2026",
+  "updatedAt": "2026-12-30T03:15:00Z",
+  "where": "Rockhampton",
+  "id": "2027-01-23-rocky-rockhampton-club-day"
+ },
+ {
+  "champ": false,
   "createdAt": "2026-11-11T11:50:00Z",
   "date": "2027-01-31",
   "kind": "Club day",
@@ -22,6 +47,32 @@
   "updatedAt": "2026-11-11T11:50:00Z",
   "where": "Chargers RC (SIC)",
   "id": "2027-01-31-club-day-agm"
+ },
+ {
+  "id": "2027-02-10-asian-buggy-champs-r1",
+  "name": "Asian Buggy Championships Rd 1",
+  "date": "2027-02-10",
+  "endDate": "2027-02-14",
+  "kind": "International",
+  "where": "Canberra Off Road Model Car Club (CORMCC), ACT",
+  "champ": false,
+  "notes": "Opens the 2027 ABC season (5th season). Natural clay surface. Entries: https://tinyurl.com/ABCAus2027\nRd 2: Philippine Masters, True North RC Raceway, 31 Mar to 4 Apr\nRd 3: LAP Paradise RC Raceway, Malaysia, 16 to 20 Jun\nRd 4: to be confirmed",
+  "source": "Asian Buggy Championships Facebook, 1 Dec 2026",
+  "createdAt": "2026-12-01T00:00:00Z",
+  "updatedAt": "2026-12-01T00:00:00Z"
+ },
+ {
+  "champ": false,
+  "createdAt": "2026-12-30T03:20:00Z",
+  "date": "2027-02-12",
+  "endDate": "2027-02-14",
+  "kind": "Interstate titles",
+  "name": "RCRA SA Titles",
+  "notes": "",
+  "source": "RCRA 2027 National 1/10 Offroad Race Calendar, 30 Dec 2026",
+  "updatedAt": "2026-12-30T03:20:00Z",
+  "where": "Adelaide, SA",
+  "id": "2027-02-12-rcra-sa-titles"
  },
  {
   "champ": false,
@@ -37,15 +88,15 @@
  },
  {
   "champ": false,
-  "createdAt": "2026-11-11T11:50:00Z",
-  "date": "2027-02-13",
-  "kind": "Interstate titles",
-  "name": "SA Titles",
+  "createdAt": "2026-12-30T03:15:00Z",
+  "date": "2027-02-20",
+  "kind": "Club day",
+  "name": "Rockhampton club day",
   "notes": "",
-  "source": "Chargers RC 2027 calendar",
-  "updatedAt": "2026-11-11T11:50:00Z",
-  "where": "South Australia",
-  "id": "2027-02-13-sa-titles"
+  "source": "Rockhampton club 2027 calendar, 30 Dec 2026",
+  "updatedAt": "2026-12-30T03:15:00Z",
+  "where": "Rockhampton",
+  "id": "2027-02-20-rocky-rockhampton-club-day"
  },
  {
   "champ": false,
@@ -60,6 +111,31 @@
   "id": "2027-02-28-club-day"
  },
  {
+  "id": "2027-03-04-rcra-18-entries-close",
+  "name": "Entries close: 1/8 Australian Titles",
+  "date": "2027-03-04",
+  "kind": "Club admin",
+  "where": "MORRCC entry form",
+  "champ": false,
+  "notes": "Last day to enter the RCRA 1/8 Offroad Australian Titles (18 to 21 Mar). $85 per class (E Buggy, Truggy).",
+  "source": "RCRA entry form, 3 Dec 2026",
+  "createdAt": "2026-12-03T00:00:00Z",
+  "updatedAt": "2026-12-03T00:00:00Z"
+ },
+ {
+  "champ": false,
+  "createdAt": "2026-12-30T03:20:00Z",
+  "date": "2027-03-07",
+  "endDate": null,
+  "kind": "Special event",
+  "name": "Keilor Invitational",
+  "notes": "",
+  "source": "RCRA 2027 National 1/10 Offroad Race Calendar, 30 Dec 2026",
+  "updatedAt": "2026-12-30T03:20:00Z",
+  "where": "Keilor, VIC",
+  "id": "2027-03-07-keilor-invitational"
+ },
+ {
   "champ": true,
   "champRound": "C'ship R1",
   "createdAt": "2026-11-11T11:50:00Z",
@@ -71,6 +147,31 @@
   "updatedAt": "2026-11-11T11:50:00Z",
   "where": "Chargers RC (SIC)",
   "id": "2027-03-14-club-day"
+ },
+ {
+  "id": "2027-03-18-rcra-18-aus-titles",
+  "name": "RCRA 1/8 Offroad Australian Titles",
+  "date": "2027-03-18",
+  "endDate": "2027-03-21",
+  "kind": "Titles",
+  "where": "Melbourne Off Road Radio Car Club (MORRCC), VIC",
+  "champ": false,
+  "notes": "Entry: IC Buggy $125, all other classes $85 per class. Entries close Thu 4 Mar 2027. Club: https://www.morrcc.com.au/ \nRules: RCRA 1/8 Offroad Rules and Regulations",
+  "source": "RCRA entry form, 3 Dec 2026",
+  "createdAt": "2026-12-03T00:00:00Z",
+  "updatedAt": "2026-12-03T00:00:00Z"
+ },
+ {
+  "champ": false,
+  "createdAt": "2026-12-30T03:15:00Z",
+  "date": "2027-03-20",
+  "kind": "Club day",
+  "name": "Rockhampton club day",
+  "notes": "",
+  "source": "Rockhampton club 2027 calendar, 30 Dec 2026",
+  "updatedAt": "2026-12-30T03:15:00Z",
+  "where": "Rockhampton",
+  "id": "2027-03-20-rocky-rockhampton-club-day"
  },
  {
   "champ": true,
@@ -87,6 +188,31 @@
  },
  {
   "champ": false,
+  "createdAt": "2026-12-30T03:15:00Z",
+  "date": "2027-04-17",
+  "kind": "Club day",
+  "name": "Rockhampton club day",
+  "notes": "",
+  "source": "Rockhampton club 2027 calendar, 30 Dec 2026",
+  "updatedAt": "2026-12-30T03:15:00Z",
+  "where": "Rockhampton",
+  "id": "2027-04-17-rocky-rockhampton-club-day"
+ },
+ {
+  "champ": false,
+  "createdAt": "2026-12-30T03:20:00Z",
+  "date": "2027-04-23",
+  "endDate": "2027-04-25",
+  "kind": "Interstate titles",
+  "name": "RCRA NSW Titles",
+  "notes": "",
+  "source": "RCRA 2027 National 1/10 Offroad Race Calendar, 30 Dec 2026",
+  "updatedAt": "2026-12-30T03:20:00Z",
+  "where": "Batemans, NSW",
+  "id": "2027-04-23-rcra-nsw-titles"
+ },
+ {
+  "champ": false,
   "createdAt": "2026-11-11T11:50:00Z",
   "date": "2027-04-25",
   "kind": "Club day",
@@ -96,18 +222,6 @@
   "updatedAt": "2026-11-11T11:50:00Z",
   "where": "Chargers RC (SIC)",
   "id": "2027-04-25-club-day"
- },
- {
-  "champ": false,
-  "createdAt": "2026-11-11T11:50:00Z",
-  "date": "2027-04-25",
-  "kind": "Interstate titles",
-  "name": "NSW Titles",
-  "notes": "",
-  "source": "Chargers RC 2027 calendar",
-  "updatedAt": "2026-11-11T11:50:00Z",
-  "where": "New South Wales",
-  "id": "2027-04-25-nsw-titles"
  },
  {
   "champ": false,
@@ -122,6 +236,18 @@
   "id": "2027-05-08-dirt-day"
  },
  {
+  "champ": false,
+  "createdAt": "2026-12-30T03:15:00Z",
+  "date": "2027-05-15",
+  "kind": "Club day",
+  "name": "Rockhampton club day",
+  "notes": "",
+  "source": "Rockhampton club 2027 calendar, 30 Dec 2026",
+  "updatedAt": "2026-12-30T03:15:00Z",
+  "where": "Rockhampton",
+  "id": "2027-05-15-rocky-rockhampton-club-day"
+ },
+ {
   "champ": true,
   "champRound": "C'ship R3",
   "createdAt": "2026-11-11T11:50:00Z",
@@ -133,6 +259,19 @@
   "updatedAt": "2026-11-11T11:50:00Z",
   "where": "Chargers RC (SIC)",
   "id": "2027-05-23-club-day"
+ },
+ {
+  "champ": false,
+  "createdAt": "2026-12-30T03:20:00Z",
+  "date": "2027-05-30",
+  "endDate": null,
+  "kind": "Special event",
+  "name": "RawSpeed Rumble",
+  "notes": "",
+  "source": "RCRA 2027 National 1/10 Offroad Race Calendar, 30 Dec 2026",
+  "updatedAt": "2026-12-30T03:20:00Z",
+  "where": "Castle Hill, NSW",
+  "id": "2027-05-30-rawspeed-rumble"
  },
  {
   "champ": true,
@@ -161,16 +300,29 @@
  },
  {
   "champ": false,
-  "createdAt": "2026-11-30T23:41:44.166Z",
+  "createdAt": "2026-12-30T03:15:00Z",
+  "date": "2027-06-25",
+  "kind": "Special event",
+  "name": "Rocky Cup",
+  "notes": "",
+  "source": "Rockhampton club 2027 calendar, 30 Dec 2026",
+  "updatedAt": "2026-12-30T03:15:00Z",
+  "where": "Rockhampton",
+  "id": "2027-06-25-rocky-rocky-cup",
+  "endDate": "2027-06-27"
+ },
+ {
+  "champ": false,
+  "createdAt": "2026-12-30T03:20:00Z",
   "date": "2027-07-02",
   "endDate": "2027-07-04",
   "kind": "Titles",
-  "name": "QLD Titles",
+  "name": "RCRA QLD Titles",
   "notes": "",
-  "source": "Chargers RC 2027 calendar",
-  "updatedAt": "2026-11-30T23:41:44.166Z",
-  "where": "",
-  "id": "2027-07-02-qld-titles"
+  "source": "RCRA 2027 National 1/10 Offroad Race Calendar, 30 Dec 2026",
+  "updatedAt": "2026-12-30T03:20:00Z",
+  "where": "Chargers RC (SIC)",
+  "id": "2027-07-02-rcra-qld-titles"
  },
  {
   "champ": false,
@@ -197,6 +349,18 @@
   "id": "2027-07-17-hd-81"
  },
  {
+  "champ": false,
+  "createdAt": "2026-12-30T03:15:00Z",
+  "date": "2027-07-17",
+  "kind": "Club day",
+  "name": "Rockhampton club day",
+  "notes": "",
+  "source": "Rockhampton club 2027 calendar, 30 Dec 2026",
+  "updatedAt": "2026-12-30T03:15:00Z",
+  "where": "Rockhampton",
+  "id": "2027-07-17-rocky-rockhampton-club-day"
+ },
+ {
   "champ": true,
   "champRound": "C'ship R5",
   "createdAt": "2026-11-11T11:50:00Z",
@@ -211,28 +375,41 @@
  },
  {
   "champ": false,
-  "createdAt": "2026-11-11T11:50:00Z",
-  "date": "2027-08-08",
+  "createdAt": "2026-12-30T03:20:00Z",
+  "date": "2027-08-06",
+  "endDate": "2027-08-08",
   "kind": "Interstate titles",
-  "name": "ACT Titles",
+  "name": "RCRA ACT Titles",
   "notes": "",
-  "source": "Chargers RC 2027 calendar",
-  "updatedAt": "2026-11-11T11:50:00Z",
-  "where": "ACT",
-  "id": "2027-08-08-act-titles"
+  "source": "RCRA 2027 National 1/10 Offroad Race Calendar, 30 Dec 2026",
+  "updatedAt": "2026-12-30T03:20:00Z",
+  "where": "Canberra, ACT",
+  "id": "2027-08-06-rcra-act-titles"
  },
  {
   "champ": false,
-  "createdAt": "2026-11-30T23:41:44.582Z",
-  "date": "2027-08-13",
+  "createdAt": "2026-12-30T03:20:00Z",
+  "date": "2027-08-12",
   "endDate": "2027-08-15",
   "kind": "Titles",
-  "name": "Muster",
+  "name": "Vintage Muster",
   "notes": "",
-  "source": "Chargers RC 2027 calendar",
-  "updatedAt": "2026-11-30T23:41:44.582Z",
-  "where": "",
-  "id": "2027-08-13-muster"
+  "source": "RCRA 2027 National 1/10 Offroad Race Calendar, 30 Dec 2026",
+  "updatedAt": "2026-12-30T03:20:00Z",
+  "where": "Chargers RC (SIC)",
+  "id": "2027-08-12-vintage-muster"
+ },
+ {
+  "champ": false,
+  "createdAt": "2026-12-30T03:15:00Z",
+  "date": "2027-08-14",
+  "kind": "Club day",
+  "name": "Rockhampton club day",
+  "notes": "",
+  "source": "Rockhampton club 2027 calendar, 30 Dec 2026",
+  "updatedAt": "2026-12-30T03:15:00Z",
+  "where": "Rockhampton",
+  "id": "2027-08-14-rocky-rockhampton-club-day"
  },
  {
   "champ": true,
@@ -249,6 +426,32 @@
  },
  {
   "champ": false,
+  "createdAt": "2026-12-30T03:20:00Z",
+  "date": "2027-08-29",
+  "endDate": "2027-09-05",
+  "kind": "International",
+  "name": "IFMAR World Titles",
+  "notes": "",
+  "source": "RCRA 2027 National 1/10 Offroad Race Calendar, 30 Dec 2026",
+  "updatedAt": "2026-12-30T03:20:00Z",
+  "where": "Slovakia",
+  "id": "2027-08-29-ifmar-world-titles"
+ },
+ {
+  "id": "2027-09-03-rcra-qld-18-titles",
+  "name": "RCRA QLD 1/8 Off Road State Titles",
+  "date": "2027-09-03",
+  "endDate": "2027-09-05",
+  "kind": "Titles",
+  "where": "Valley Raceway (RCORRSC), Sunshine Coast",
+  "champ": false,
+  "notes": "Classes: E-Buggy, Nitro Buggy, E-Truggy, Nitro Truggy. Home track. Entry details not out yet.",
+  "source": "Valley Raceway flyer, 15 Dec 2026",
+  "createdAt": "2026-12-15T00:00:00Z",
+  "updatedAt": "2026-12-15T00:00:00Z"
+ },
+ {
+  "champ": false,
   "createdAt": "2026-11-30T23:41:45.031Z",
   "date": "2027-09-10",
   "kind": "Dirt day",
@@ -261,16 +464,28 @@
  },
  {
   "champ": false,
-  "createdAt": "2026-11-30T23:41:45.396Z",
+  "createdAt": "2026-12-30T03:15:00Z",
+  "date": "2027-09-18",
+  "kind": "Club day",
+  "name": "Rockhampton club day",
+  "notes": "",
+  "source": "Rockhampton club 2027 calendar, 30 Dec 2026",
+  "updatedAt": "2026-12-30T03:15:00Z",
+  "where": "Rockhampton",
+  "id": "2027-09-18-rocky-rockhampton-club-day"
+ },
+ {
+  "champ": false,
+  "createdAt": "2026-12-30T03:20:00Z",
   "date": "2027-09-22",
   "endDate": "2027-09-26",
   "kind": "Titles",
-  "name": "Nationals",
+  "name": "RCRA National Titles",
   "notes": "",
-  "source": "Chargers RC 2027 calendar",
-  "updatedAt": "2026-11-30T23:41:45.396Z",
-  "where": "",
-  "id": "2027-09-22-nats"
+  "source": "RCRA 2027 National 1/10 Offroad Race Calendar, 30 Dec 2026",
+  "updatedAt": "2026-12-30T03:20:00Z",
+  "where": "Hosted by Chargers RC (SIC), QLD",
+  "id": "2027-09-22-rcra-national-titles"
  },
  {
   "champ": false,
@@ -285,6 +500,44 @@
   "id": "2027-10-10-dirt-day"
  },
  {
+  "champ": false,
+  "createdAt": "2026-12-30T03:20:00Z",
+  "date": "2027-10-10",
+  "endDate": null,
+  "kind": "Special event",
+  "name": "Coleman Cup (R4)",
+  "notes": "",
+  "source": "RCRA 2027 National 1/10 Offroad Race Calendar, 30 Dec 2026",
+  "updatedAt": "2026-12-30T03:20:00Z",
+  "where": "Knox, VIC",
+  "id": "2027-10-10-coleman-cup-r4"
+ },
+ {
+  "champ": false,
+  "createdAt": "2026-12-30T03:15:00Z",
+  "date": "2027-10-16",
+  "kind": "Club day",
+  "name": "Rockhampton club day",
+  "notes": "",
+  "source": "Rockhampton club 2027 calendar, 30 Dec 2026",
+  "updatedAt": "2026-12-30T03:15:00Z",
+  "where": "Rockhampton",
+  "id": "2027-10-16-rocky-rockhampton-club-day"
+ },
+ {
+  "champ": false,
+  "createdAt": "2026-12-30T03:20:00Z",
+  "date": "2027-10-22",
+  "endDate": "2027-10-24",
+  "kind": "Special event",
+  "name": "KOTH",
+  "notes": "",
+  "source": "RCRA 2027 National 1/10 Offroad Race Calendar, 30 Dec 2026",
+  "updatedAt": "2026-12-30T03:20:00Z",
+  "where": "Castle Hill, NSW",
+  "id": "2027-10-22-koth"
+ },
+ {
   "champ": true,
   "champRound": "C'ship R7",
   "createdAt": "2026-11-11T11:50:00Z",
@@ -296,6 +549,19 @@
   "updatedAt": "2026-11-11T11:50:00Z",
   "where": "Chargers RC (SIC)",
   "id": "2027-10-24-club-day"
+ },
+ {
+  "champ": false,
+  "createdAt": "2026-12-30T03:20:00Z",
+  "date": "2027-10-28",
+  "endDate": "2027-10-31",
+  "kind": "Special event",
+  "name": "Vintage Bash",
+  "notes": "",
+  "source": "RCRA 2027 National 1/10 Offroad Race Calendar, 30 Dec 2026",
+  "updatedAt": "2026-12-30T03:20:00Z",
+  "where": "Knox, VIC",
+  "id": "2027-10-28-vintage-bash"
  },
  {
   "champ": true,
@@ -312,15 +578,28 @@
  },
  {
   "champ": false,
-  "createdAt": "2026-11-30T23:41:46.625Z",
-  "date": "2027-11-14",
+  "createdAt": "2026-12-30T03:20:00Z",
+  "date": "2027-11-12",
+  "endDate": "2027-11-14",
   "kind": "Interstate titles",
-  "name": "VIC Titles",
+  "name": "RCRA VIC Titles",
   "notes": "",
-  "source": "Chargers RC 2027 calendar",
-  "updatedAt": "2026-11-30T23:41:46.625Z",
-  "where": "Victoria",
-  "id": "2027-11-14-vic-titles"
+  "source": "RCRA 2027 National 1/10 Offroad Race Calendar, 30 Dec 2026",
+  "updatedAt": "2026-12-30T03:20:00Z",
+  "where": "Wodonga, VIC",
+  "id": "2027-11-12-rcra-vic-titles"
+ },
+ {
+  "champ": false,
+  "createdAt": "2026-12-30T03:15:00Z",
+  "date": "2027-11-13",
+  "kind": "Club day",
+  "name": "Rockhampton club day",
+  "notes": "",
+  "source": "Rockhampton club 2027 calendar, 30 Dec 2026",
+  "updatedAt": "2026-12-30T03:15:00Z",
+  "where": "Rockhampton",
+  "id": "2027-11-13-rocky-rockhampton-club-day"
  },
  {
   "champ": false,
@@ -333,6 +612,18 @@
   "updatedAt": "2026-11-11T11:50:00Z",
   "where": "Chargers RC dirt track",
   "id": "2027-11-20-dirt-day"
+ },
+ {
+  "champ": false,
+  "createdAt": "2026-12-30T03:15:00Z",
+  "date": "2027-12-04",
+  "kind": "Club day",
+  "name": "Rockhampton club day",
+  "notes": "",
+  "source": "Rockhampton club 2027 calendar, 30 Dec 2026",
+  "updatedAt": "2026-12-30T03:15:00Z",
+  "where": "Rockhampton",
+  "id": "2027-12-04-rocky-rockhampton-club-day"
  },
  {
   "champ": false,
@@ -369,201 +660,5 @@
   "updatedAt": "2026-11-30T23:41:46.217Z",
   "where": "Chargers RC dirt track",
   "id": "2027-12-19-dirt-day"
- },
- {
-  "id": "2027-02-10-asian-buggy-champs-r1",
-  "name": "Asian Buggy Championships Rd 1",
-  "date": "2027-02-10",
-  "endDate": "2027-02-14",
-  "kind": "International",
-  "where": "Canberra Off Road Model Car Club (CORMCC), ACT",
-  "champ": false,
-  "notes": "Opens the 2027 ABC season (5th season). Natural clay surface. Entries: https://tinyurl.com/ABCAus2027\nRd 2: Philippine Masters, True North RC Raceway, 31 Mar to 4 Apr\nRd 3: LAP Paradise RC Raceway, Malaysia, 16 to 20 Jun\nRd 4: to be confirmed",
-  "source": "Asian Buggy Championships Facebook, 1 Dec 2026",
-  "createdAt": "2026-12-01T00:00:00Z",
-  "updatedAt": "2026-12-01T00:00:00Z"
- },
- {
-  "id": "2027-03-18-rcra-18-aus-titles",
-  "name": "RCRA 1/8 Offroad Australian Titles",
-  "date": "2027-03-18",
-  "endDate": "2027-03-21",
-  "kind": "Titles",
-  "where": "Melbourne Off Road Radio Car Club (MORRCC), VIC",
-  "champ": false,
-  "notes": "Entry: IC Buggy $125, all other classes $85 per class. Entries close Thu 4 Mar 2027. Club: https://www.morrcc.com.au/ \nRules: RCRA 1/8 Offroad Rules and Regulations",
-  "source": "RCRA entry form, 3 Dec 2026",
-  "createdAt": "2026-12-03T00:00:00Z",
-  "updatedAt": "2026-12-03T00:00:00Z"
- },
- {
-  "id": "2027-03-04-rcra-18-entries-close",
-  "name": "Entries close: 1/8 Australian Titles",
-  "date": "2027-03-04",
-  "kind": "Club admin",
-  "where": "MORRCC entry form",
-  "champ": false,
-  "notes": "Last day to enter the RCRA 1/8 Offroad Australian Titles (18 to 21 Mar). $85 per class (E Buggy, Truggy).",
-  "source": "RCRA entry form, 3 Dec 2026",
-  "createdAt": "2026-12-03T00:00:00Z",
-  "updatedAt": "2026-12-03T00:00:00Z"
- },
- {
-  "id": "2027-09-03-rcra-qld-18-titles",
-  "name": "RCRA QLD 1/8 Off Road State Titles",
-  "date": "2027-09-03",
-  "endDate": "2027-09-05",
-  "kind": "Titles",
-  "where": "Valley Raceway (RCORRSC), Sunshine Coast",
-  "champ": false,
-  "notes": "Classes: E-Buggy, Nitro Buggy, E-Truggy, Nitro Truggy. Home track. Entry details not out yet.",
-  "source": "Valley Raceway flyer, 15 Dec 2026",
-  "createdAt": "2026-12-15T00:00:00Z",
-  "updatedAt": "2026-12-15T00:00:00Z"
- },
- {
-  "champ": false,
-  "createdAt": "2026-12-30T03:15:00Z",
-  "date": "2027-01-23",
-  "kind": "Club day",
-  "name": "Rockhampton club day",
-  "notes": "",
-  "source": "Rockhampton club 2027 calendar, 30 Dec 2026",
-  "updatedAt": "2026-12-30T03:15:00Z",
-  "where": "Rockhampton",
-  "id": "2027-01-23-rocky-rockhampton-club-day"
- },
- {
-  "champ": false,
-  "createdAt": "2026-12-30T03:15:00Z",
-  "date": "2027-02-20",
-  "kind": "Club day",
-  "name": "Rockhampton club day",
-  "notes": "",
-  "source": "Rockhampton club 2027 calendar, 30 Dec 2026",
-  "updatedAt": "2026-12-30T03:15:00Z",
-  "where": "Rockhampton",
-  "id": "2027-02-20-rocky-rockhampton-club-day"
- },
- {
-  "champ": false,
-  "createdAt": "2026-12-30T03:15:00Z",
-  "date": "2027-03-20",
-  "kind": "Club day",
-  "name": "Rockhampton club day",
-  "notes": "",
-  "source": "Rockhampton club 2027 calendar, 30 Dec 2026",
-  "updatedAt": "2026-12-30T03:15:00Z",
-  "where": "Rockhampton",
-  "id": "2027-03-20-rocky-rockhampton-club-day"
- },
- {
-  "champ": false,
-  "createdAt": "2026-12-30T03:15:00Z",
-  "date": "2027-04-17",
-  "kind": "Club day",
-  "name": "Rockhampton club day",
-  "notes": "",
-  "source": "Rockhampton club 2027 calendar, 30 Dec 2026",
-  "updatedAt": "2026-12-30T03:15:00Z",
-  "where": "Rockhampton",
-  "id": "2027-04-17-rocky-rockhampton-club-day"
- },
- {
-  "champ": false,
-  "createdAt": "2026-12-30T03:15:00Z",
-  "date": "2027-05-15",
-  "kind": "Club day",
-  "name": "Rockhampton club day",
-  "notes": "",
-  "source": "Rockhampton club 2027 calendar, 30 Dec 2026",
-  "updatedAt": "2026-12-30T03:15:00Z",
-  "where": "Rockhampton",
-  "id": "2027-05-15-rocky-rockhampton-club-day"
- },
- {
-  "champ": false,
-  "createdAt": "2026-12-30T03:15:00Z",
-  "date": "2027-07-17",
-  "kind": "Club day",
-  "name": "Rockhampton club day",
-  "notes": "",
-  "source": "Rockhampton club 2027 calendar, 30 Dec 2026",
-  "updatedAt": "2026-12-30T03:15:00Z",
-  "where": "Rockhampton",
-  "id": "2027-07-17-rocky-rockhampton-club-day"
- },
- {
-  "champ": false,
-  "createdAt": "2026-12-30T03:15:00Z",
-  "date": "2027-08-14",
-  "kind": "Club day",
-  "name": "Rockhampton club day",
-  "notes": "",
-  "source": "Rockhampton club 2027 calendar, 30 Dec 2026",
-  "updatedAt": "2026-12-30T03:15:00Z",
-  "where": "Rockhampton",
-  "id": "2027-08-14-rocky-rockhampton-club-day"
- },
- {
-  "champ": false,
-  "createdAt": "2026-12-30T03:15:00Z",
-  "date": "2027-09-18",
-  "kind": "Club day",
-  "name": "Rockhampton club day",
-  "notes": "",
-  "source": "Rockhampton club 2027 calendar, 30 Dec 2026",
-  "updatedAt": "2026-12-30T03:15:00Z",
-  "where": "Rockhampton",
-  "id": "2027-09-18-rocky-rockhampton-club-day"
- },
- {
-  "champ": false,
-  "createdAt": "2026-12-30T03:15:00Z",
-  "date": "2027-10-16",
-  "kind": "Club day",
-  "name": "Rockhampton club day",
-  "notes": "",
-  "source": "Rockhampton club 2027 calendar, 30 Dec 2026",
-  "updatedAt": "2026-12-30T03:15:00Z",
-  "where": "Rockhampton",
-  "id": "2027-10-16-rocky-rockhampton-club-day"
- },
- {
-  "champ": false,
-  "createdAt": "2026-12-30T03:15:00Z",
-  "date": "2027-11-13",
-  "kind": "Club day",
-  "name": "Rockhampton club day",
-  "notes": "",
-  "source": "Rockhampton club 2027 calendar, 30 Dec 2026",
-  "updatedAt": "2026-12-30T03:15:00Z",
-  "where": "Rockhampton",
-  "id": "2027-11-13-rocky-rockhampton-club-day"
- },
- {
-  "champ": false,
-  "createdAt": "2026-12-30T03:15:00Z",
-  "date": "2027-12-04",
-  "kind": "Club day",
-  "name": "Rockhampton club day",
-  "notes": "",
-  "source": "Rockhampton club 2027 calendar, 30 Dec 2026",
-  "updatedAt": "2026-12-30T03:15:00Z",
-  "where": "Rockhampton",
-  "id": "2027-12-04-rocky-rockhampton-club-day"
- },
- {
-  "champ": false,
-  "createdAt": "2026-12-30T03:15:00Z",
-  "date": "2027-06-25",
-  "kind": "Special event",
-  "name": "Rocky Cup",
-  "notes": "",
-  "source": "Rockhampton club 2027 calendar, 30 Dec 2026",
-  "updatedAt": "2026-12-30T03:15:00Z",
-  "where": "Rockhampton",
-  "id": "2027-06-25-rocky-rocky-cup",
-  "endDate": "2027-06-27"
  }
 ]
